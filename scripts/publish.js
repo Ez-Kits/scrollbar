@@ -21,7 +21,7 @@ function publish() {
 			return false;
 		}
 
-		return isPackageChanged(pkg.folder, releaseVer);
+		return isPackageChanged(pkg);
 	});
 
 	if (changedPackages.length === 0) {
@@ -116,19 +116,19 @@ function getLatestPackageVersion(packageName) {
 	}
 }
 
-function isPackageChanged(packagePath, releaseVer) {
-	const tags = getTags();
-	if (tags.length < 2) {
+// Compares with the version that is on npm, not with the previous tag, so a
+// release that failed to publish does not hide its changes from the next one.
+function isPackageChanged(pkg) {
+	const publishedTag = getTags().find(
+		// Tags can carry an npm dist-tag: "v2.0.0-beta.1@next".
+		(tag) => semver.parse(tag.split("@")[0])?.version === pkg.version,
+	);
+	if (!publishedTag) {
 		return true;
 	}
 
-	const releaseTagIndex = tags.findIndex((tag) => semver.eq(releaseVer, tag));
-	if (releaseTagIndex === -1) {
-		return false;
-	}
-
-	return getChangedFiles(tags[releaseTagIndex - 1]).some((path) =>
-		path.startsWith(packagePath),
+	return getChangedFiles(publishedTag).some((path) =>
+		path.startsWith(pkg.folder + "/"),
 	);
 }
 
