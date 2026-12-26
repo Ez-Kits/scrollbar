@@ -1,0 +1,30 @@
+/* The guide's own CSS draws the scrollbar. This only dresses what scrolls. */
+.scroll-area,
+.layout {
+  width: 100%;
+}
+.scroller {
+  border-radius: 20px;
+}
+.scroller p {
+  margin: 0;
+  padding: 0.12em 20px;
+  background: linear-gradient(100deg, var(--lit-1) 30%, var(--lit-2));
+  background-clip: text;
+  color: transparent;
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+}
+.few .scroller p:nth-child(n + 5) {
+  display: none;
+}
+.scroller > div {
+  min-height: 292px;
+  padding: 20px;
+  background: var(--galaxy) center / cover var(--ground);
+  background-blend-mode: var(--galaxy-blend);
+  font-weight: 650;
+}
