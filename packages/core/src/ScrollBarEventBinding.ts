@@ -21,6 +21,7 @@ export interface ScrollBarEventBindingContext {
  */
 export class ScrollBarEventBinding {
 	private observer?: ResizeObserver;
+	private contentObserver?: MutationObserver;
 	private resizeScheduled = false;
 	private containerEventAbortController = new AbortController();
 	private trackEventAbortController = new AbortController();
@@ -40,6 +41,7 @@ export class ScrollBarEventBinding {
 		const observer = this.getObserver();
 		observer?.observe(container);
 		observer?.observe(track);
+		this.observeContent(container);
 
 		this.containerEventAbortController = new AbortController();
 		this.trackEventAbortController = new AbortController();
@@ -95,6 +97,41 @@ export class ScrollBarEventBinding {
 		this.trackEventAbortController.abort();
 		this.thumbEventAbortController.abort();
 		this.getObserver()?.disconnect();
+		this.contentObserver?.disconnect();
+		this.contentObserver = undefined;
+	}
+
+	/**
+	 * The container keeps its own size when its content grows or shrinks, so
+	 * watch the content as well: the size of each child, and any element or text
+	 * that is added, removed or changed. Attributes are left out because the
+	 * scrollbar state is written to them.
+	 */
+	private observeContent(container: HTMLElement): void {
+		const observer = this.getObserver();
+		for (const child of Array.from(container.children)) {
+			observer?.observe(child);
+		}
+
+		this.contentObserver = new MutationObserver((records) => {
+			for (const { target, addedNodes, removedNodes } of records) {
+				if (target !== container) continue;
+				removedNodes.forEach((node) => {
+					if (node instanceof Element) observer?.unobserve(node);
+				});
+				addedNodes.forEach((node) => {
+					if (node instanceof Element && node.parentNode === container) {
+						observer?.observe(node);
+					}
+				});
+			}
+			this.handleResize();
+		});
+		this.contentObserver.observe(container, {
+			childList: true,
+			characterData: true,
+			subtree: true,
+		});
 	}
 
 	private getObserver(): ResizeObserver | undefined {

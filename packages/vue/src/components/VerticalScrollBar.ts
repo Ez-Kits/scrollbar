@@ -29,6 +29,8 @@ export const VerticalScrollBar = defineComponent({
 				verticalScrollBarInstance.updateOptions({
 					getContainerElement: () => container,
 					getElementsToAttachScrollBarStateTo,
+					shouldAttachScrollBarStateToContainer:
+						shouldAttachScrollBarStateToContainer.value,
 				});
 			},
 		);
