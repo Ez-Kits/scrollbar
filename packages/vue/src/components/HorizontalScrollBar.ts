@@ -29,6 +29,8 @@ export const HorizontalScrollBar = defineComponent({
 				horizontalScrollBarInstance.updateOptions({
 					getContainerElement: () => container,
 					getElementsToAttachScrollBarStateTo,
+					shouldAttachScrollBarStateToContainer:
+						shouldAttachScrollBarStateToContainer.value,
 				});
 			},
 		);

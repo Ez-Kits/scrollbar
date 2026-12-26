@@ -238,6 +238,7 @@ export abstract class BaseScrollBarInstance {
 			thumbSize,
 			thumbOffset,
 			isScrolling: this.isScrolling(this.lastContainerScrollOffset),
+			isScrollable: this.isScrollable(),
 		});
 
 		const container = this.getContainerElement();
