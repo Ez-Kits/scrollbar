@@ -1,0 +1,91 @@
+{
+  "name": "Scrollbar",
+  "description": "Scrollbars that you style yourself, over the browser's own scrolling.",
+  "home": {
+    "headline": "Custom scrollbars for React, Vue and Solid",
+    "highlights": [
+      {
+        "title": "The browser still scrolls",
+        "text": "Wheel, touch, keyboard and find in page work as they always did.",
+        "page": "getting-started/introduction"
+      },
+      {
+        "title": "Your own elements",
+        "text": "Write the track and the thumb yourself, and let the library run them.",
+        "page": "guides/own-elements"
+      },
+      {
+        "title": "No styles to undo",
+        "text": "The track and the thumb start as plain elements. Every pixel is your CSS.",
+        "page": "guides/styling"
+      },
+      {
+        "title": "Never too small to grab",
+        "text": "Set a smallest thumb in CSS, and the library takes it into account.",
+        "page": "guides/styling"
+      }
+    ]
+  },
+  "status": "2.0",
+  "package": "@ez-kits/scrollbar-{framework}",
+  "repository": "https://github.com/Ez-Kits/scrollbar",
+  "frameworks": [
+    "react",
+    "vue",
+    "solid"
+  ],
+  "sidebar": [
+    {
+      "title": "Get started",
+      "pages": [
+        "getting-started/introduction",
+        "getting-started/installation"
+      ]
+    },
+    {
+      "title": "Guides",
+      "pages": [
+        "guides/styling",
+        "guides/directions",
+        "guides/placement",
+        "guides/own-elements"
+      ]
+    },
+    {
+      "title": "API",
+      "pages": [
+        "api/scroll-bar",
+        "api/vertical-scroll-bar",
+        "api/horizontal-scroll-bar",
+        "api/use-vertical-scroll-bar",
+        "api/use-horizontal-scroll-bar",
+        "api/create-vertical-scroll-bar",
+        "api/create-horizontal-scroll-bar"
+      ]
+    }
+  ],
+  "redirects": {
+    "getting-started/introduction": "getting-started/introduction",
+    "getting-started/installation": "getting-started/installation",
+    "usage/basic-usage": "getting-started/installation",
+    "usage/custom-styling": "guides/styling",
+    "usage/vertical-only": "guides/directions",
+    "usage/horizontal-only": "guides/directions",
+    "example": "getting-started/installation",
+    "components/scroll-bar": "api/scroll-bar",
+    "getting-started/concepts": "guides/styling",
+    "usage/using-vertical-scroll-bar": "guides/placement",
+    "usage/using-horizontal-scroll-bar": "guides/placement",
+    "usage/using-hooks": "guides/own-elements",
+    "usage/using-composables": "guides/own-elements",
+    "usage/using-utilities": "guides/own-elements",
+    "components/vertical-scroll-bar": "api/vertical-scroll-bar",
+    "hooks/use-vertical-scroll-bar": "api/use-vertical-scroll-bar",
+    "composables/use-vertical-scroll-bar": "api/use-vertical-scroll-bar",
+    "utilities/create-vertical-scroll-bar": "api/create-vertical-scroll-bar",
+    "components/horizontal-scroll-bar": "api/horizontal-scroll-bar",
+    "hooks/use-horizontal-scroll-bar": "api/use-horizontal-scroll-bar",
+    "composables/use-horizontal-scroll-bar": "api/use-horizontal-scroll-bar",
+    "utilities/create-horizontal-scroll-bar": "api/create-horizontal-scroll-bar"
+  }
+}
